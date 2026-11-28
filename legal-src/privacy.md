@@ -33,6 +33,7 @@ This policy covers the Qyzen AI mobile app, the website at qyzenai.com, and the 
 | **What you give us** | Chat messages, voice (transcribed to text), photos, PDFs and documents you attach, scans (the PDF and the text read from it), receipts, notes you ask us to remember, tags, budgets, mileage trips and place names you type, recurring invoices, estimated-tax payments you tell us about | From you |
 | **Voice** | Microphone audio while you use voice mode. We do not store the audio; the resulting text is saved as chat messages | From your device |
 | **Device and usage** | Push notification token, feature-usage events, crash reports, the IP address and device type recorded at sign-in and when you accept our terms, an audit log of actions taken in your account, and technical server logs of requests, background jobs and errors (these record the kind of action and any error, not what you typed into it, such as recipients, subjects, message text, customer names or amounts, and they never include passwords or access tokens) | From your device and our servers |
+| **Website beta list** | The email address you enter on qyzenai.com to ask for a beta invite | From you |
 | **Billing** | Stripe customer and subscription identifiers. We never see your card number | From Stripe, when paid plans are available |
 
 ## 4. How we use it
@@ -41,6 +42,7 @@ This policy covers the Qyzen AI mobile app, the website at qyzenai.com, and the 
 - To run the assistant and the background jobs you set up (watch rules, scheduled tasks, reconciliation, reminders, anomaly checks).
 - To keep your account safe: sign-in protection, fraud and abuse prevention, audit logs.
 - To support you, bill you, and meet legal obligations.
+- To email you about your beta invite. The address you give on our website is used only for that.
 - To improve the product using counts of how features are used (not the content of your data).
 - **Per-account learning:** the assistant can keep short notes about your business and count your habits (for example, whom you email) to make suggestions to **you**. These stay with your account, are never shared with other accounts or used for training, can be edited, deleted or switched off in the app, and are included in your export.
 - **Never** for advertising, and never sold.
@@ -85,6 +87,7 @@ QuickBooks (Intuit), Xero, Square, Shopify, Wix, Alpaca, Coinbase and Binance co
 |---|---|
 | Supabase | Database and file storage (AWS, US West) |
 | Railway | Application hosting, cache, logs (United States, US West) |
+| Netlify | Hosting for the qyzenai.com website, and the beta-list form there. It sees visitors' IP addresses and browser details as part of serving the site |
 | Anthropic | AI assistant (section 5) |
 | Google (Gmail, Calendar, Sheets) | The Google services you connect |
 | ElevenLabs | Voice |
@@ -117,6 +120,7 @@ You can, in the app: **export your data** (a zip of JSON files, after password c
 | Usage events / crash reports | 400 days / 90 days |
 | Notifications / finished suggestions / resolved reconciliation items | 180 / 90 / 180 days |
 | Sign-in sessions | Up to 30 days |
+| Website beta list (your email address) | Until your invite is sent and you have accepted it, or until you ask us to remove you |
 | Short-lived caches (for example Xero reports) | Minutes to hours |
 | Server logs (requests, jobs and errors; they record the kind of action, not what you typed into it) | Available to us for about 7 days; not copied to other services |
 | Backups | Encrypted database backups. We take a backup before major changes, and we are moving to a database plan with automatic daily backups, which will be kept for 7 days. Data you delete can remain in a backup until the backup is deleted or ages out. Uploaded files (attachments, scans, receipts) are not part of those backups |
@@ -147,7 +151,7 @@ Our servers and most providers are in the United States. If you use Qyzen AI fro
 
 ## 13. Cookies and similar technologies
 
-Our website pages do not use cookies, analytics or advertising trackers. The sign-in and account pages may use strictly necessary cookies or browser storage to keep you signed in and protect your session. The mobile app contains no advertising or analytics SDKs. **Do Not Track and Global Privacy Control:** our website does not track you across other sites, so it treats every visitor the same whether or not your browser sends a Do Not Track or Global Privacy Control signal, and no third party collects information about you through our website for tracking or advertising. If we add analytics or other non-essential cookies, we will update this policy and ask for your consent where the law requires it.
+Our website pages do not use cookies, analytics or advertising trackers. The sign-in and account pages may use strictly necessary cookies or browser storage to keep you signed in and protect your session. The website stores your light or dark theme choice in your browser's local storage on your own device; it is not sent to us. The website's fonts are served from our own domain, not from a font service. The mobile app contains no advertising or analytics SDKs. **Do Not Track and Global Privacy Control:** our website does not track you across other sites, so it treats every visitor the same whether or not your browser sends a Do Not Track or Global Privacy Control signal, and no third party collects information about you through our website for tracking or advertising. If we add analytics or other non-essential cookies, we will update this policy and ask for your consent where the law requires it.
 
 ## 14. Changes
 

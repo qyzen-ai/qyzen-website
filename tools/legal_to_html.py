@@ -1,66 +1,10 @@
-"""Markdown to HTML converter used by build_site.py: parsing, the page template and the CSS.
-Placeholders ([[...]] and [...]) are highlighted, and a draft banner counts them."""
+"""Markdown parser used by build_site.py. Placeholders ([[...]] and [...]) are highlighted so a page can be refused while any is left."""
 import html
 import re
 import shutil
 from pathlib import Path
 
 
-DOCS = [
-    ("privacy", "privacy.md", "Privacy Policy"),
-    ("terms", "terms.md", "Terms of Use"),
-    ("beta-terms", "beta-terms.md", "Beta Terms"),
-]
-
-CSS = """
-:root{--bg:#0d0f14;--surface:#13161e;--surface2:#1a1e2a;--text:#f5f6fa;--text2:#d8dbe3;--subtle:#9399a8;
---border:rgba(255,255,255,.10);--gold:#c9a84c;--teal:#3dd9c4;--link:#3dd9c4;--ph-bg:rgba(232,201,126,.16);--ph-fg:#e8c97e;
---warn-bg:rgba(224,96,96,.12);--warn-fg:#f0a0a0;--logo-dark:block;--logo-light:none}
-@media (prefers-color-scheme:light){:root{--bg:#f5f6f7;--surface:#ffffff;--surface2:#eaecef;--text:#12141a;--text2:#3d4048;
---subtle:#5b5f6b;--border:rgba(0,0,0,.14);--gold:#8f6714;--teal:#0c7d72;--link:#0c6a60;--ph-bg:#fff0c2;--ph-fg:#6b4a00;
---warn-bg:#fdeaea;--warn-fg:#9b1c1c;--logo-dark:none;--logo-light:block}}
-*{box-sizing:border-box}
-html{background:var(--bg);color:var(--text);font-family:"General Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.65}
-body{margin:0;background:var(--bg);color:var(--text)}
-a{color:var(--link)}
-a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-header.site{border-bottom:1px solid var(--border);background:var(--surface)}
-header.site .in{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-header.site img{height:30px;width:auto}
-.logo-dark{display:var(--logo-dark)}.logo-light{display:var(--logo-light)}
-header.site nav a{margin-left:16px;color:var(--text2);text-decoration:none;font-size:.95rem}
-header.site nav a[aria-current="page"]{color:var(--text);border-bottom:2px solid var(--gold);padding-bottom:2px}
-.banner{max-width:1100px;margin:16px auto 0;padding:12px 16px;border:1px solid var(--warn-fg);background:var(--warn-bg);color:var(--warn-fg);border-radius:12px;font-size:.95rem}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
-nav.toc{position:sticky;top:16px;align-self:start;font-size:.88rem;max-height:calc(100vh - 32px);overflow:auto}
-nav.toc .label{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle);margin-bottom:8px}
-nav.toc a{display:block;padding:4px 0;color:var(--text2);text-decoration:none}
-nav.toc a:hover{color:var(--link)}
-main{max-width:70ch;min-width:0}
-h1{font-family:"Clash Display","General Sans",system-ui,sans-serif;font-size:clamp(2rem,4.5vw,2.75rem);line-height:1.1;letter-spacing:-.015em;margin:8px 0 12px;text-wrap:balance}
-h2{font-family:"Clash Display","General Sans",system-ui,sans-serif;font-size:1.45rem;line-height:1.2;margin:2.2rem 0 .6rem;text-wrap:balance;scroll-margin-top:16px}
-h3{font-size:1.1rem;margin:1.6rem 0 .4rem}
-p,li{color:var(--text2)}
-strong{color:var(--text)}
-p{margin:.7rem 0}
-ul,ol{padding-left:1.3rem;margin:.6rem 0}
-li{margin:.3rem 0}
-hr{border:0;border-top:1px solid var(--border);margin:2rem 0}
-blockquote{margin:1rem 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0}
-code{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface2);padding:1px 6px;border-radius:6px}
-.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--border);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
-th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
-th{background:var(--surface);color:var(--text);font-weight:600}
-tr:last-child td{border-bottom:0}
-mark.ph{background:var(--ph-bg);color:var(--ph-fg);padding:1px 4px;border-radius:5px;font-weight:600}
-footer.site{border-top:1px solid var(--border);background:var(--surface);color:var(--subtle);font-size:.9rem}
-footer.site .in{max-width:1100px;margin:0 auto;padding:20px 16px}
-footer.site a{color:var(--text2);margin-right:16px}
-@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none;border:1px solid var(--border);border-radius:12px;padding:12px}}
-@media print{:root{--bg:#fff;--surface:#fff;--surface2:#f1f1f1;--text:#000;--text2:#111;--subtle:#444;--border:#bbb;--logo-dark:none;--logo-light:block}
-header.site nav,nav.toc,.banner{display:none}.wrap{display:block}main{max-width:none}a{color:#000}}
-"""
 
 SLUG_RE = re.compile(r"[^a-z0-9]+")
 
@@ -204,43 +148,3 @@ def parse(text: str, fix):
         i += 1
     flush_para()
     return title, "\n".join(html_out), toc
-
-
-def page(mode: str, key: str, title: str, body: str, toc, doc_label: str) -> str:
-    fix = make_href_fixer(mode)
-    asset = "assets" if mode == "preview" else "/assets"
-    home = "#" if mode == "preview" else "/"
-    ph = body.count('class="ph"')
-    banner = (f'<div class="banner" role="note"><strong>DRAFT.</strong> {ph} placeholder{"s" if ph != 1 else ""} '
-              f'(highlighted) must be resolved before this page is published.</div>') if ph else ""
-    nav_links = "".join(
-        f'<a href="{fix("/" + k)}"{" aria-current=\"page\"" if k == key else ""}>{lbl}</a>' for k, _, lbl in DOCS)
-    toc_html = "".join(f'<a href="#{h}">{html.escape(t)}</a>' for h, t in toc)
-    foot = "".join(f'<a href="{fix("/" + k)}">{lbl}</a>' for k, _, lbl in DOCS)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} | Qyzen AI</title>
-<meta name="description" content="Qyzen AI {html.escape(title)}.">
-<meta name="robots" content="index,follow">
-<link rel="icon" href="{asset}/favicon.png">
-<style>{CSS}</style>
-</head>
-<body>
-<header class="site"><div class="in">
-<a href="{home}" aria-label="Qyzen AI home"><img class="logo-dark" src="{asset}/qyzen-wordmark.png" alt="Qyzen AI"><img class="logo-light" src="{asset}/qyzen-wordmark-light.png" alt="Qyzen AI"></a>
-<nav aria-label="Legal">{nav_links}</nav>
-</div></header>
-{banner}
-<div class="wrap">
-<nav class="toc" aria-label="On this page"><div class="label">On this page</div>{toc_html}</nav>
-<main>
-{body}
-</main>
-</div>
-<footer class="site"><div class="in"><p>{foot}</p><p>Qyzen AI LLC &middot; support@qyzenai.com &middot; privacy@qyzenai.com</p></div></footer>
-</body>
-</html>
-"""
