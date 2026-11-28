@@ -20,6 +20,7 @@ The public site at https://qyzenai.com. Plain static files, hosted on Netlify an
 
 - **Policy or text pages:** edit the file in `legal-src/` or `pages/`, run `python tools/build_site.py` (Python 3, no packages; add `--strict` to stop if a placeholder is left), read the page, then commit and push. Netlify publishes in about a minute, and a bad version can be rolled back in the Netlify dashboard.
 - **Home page:** edit `site/index.html` and `site/assets/site.css` directly. Follow `docs/design-spec.md`.
+- **Replacing screenshots:** put the new files in `site/assets/app-shots/` under the same names, then raise the `?v=` number on the screenshot addresses in `site/index.html` (for example `?v=2` to `?v=3`). Browsers cache images, and the new number makes every visitor fetch the new ones.
 - **Header and footer on every other page:** they come from `tools/templates/header.html` and `footer.html`. If you change the header or footer on the home page, make the same change there (links start with `/#`), then rebuild.
 
 ## The beta sign-up form
