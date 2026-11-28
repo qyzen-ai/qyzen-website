@@ -1,6 +1,6 @@
 # Qyzen AI Terms of Use
 
-**Version:** 2026-11-beta  **Last updated:** 2026-11-26
+**Version:** 2026-11-beta  **Last updated:** 2026-11-28
 **Between you and:** Qyzen AI LLC, a Wyoming limited liability company ("Qyzen AI", "we", "us")
 **Contact:** support@qyzenai.com · 30 N Gould St Ste R, Sheridan, WY 82801
 
@@ -27,12 +27,12 @@ By creating an account or using Qyzen AI (the app, the website and the assistant
 - You are responsible for activity in your account, and you must have the right to connect every account you link, including business accounts.
 - One person per account. Do not share logins.
 
-## 3. What Qyzen AI is and is not
+## 3. WHAT QYZEN AI IS AND IS NOT
 
-- Qyzen AI is software that organises your financial information and helps you with tasks. It is **not** a bank, broker, investment adviser, accountant, tax preparer or law firm, and it does not give financial, tax, legal, accounting or investment advice.
-- **It does not hold, move or custody your money.** It cannot make deposits, withdrawals, transfers, bank payments or payroll.
-- **The AI can be wrong.** Answers, forecasts, summaries, trade ideas and tax figures are estimates or suggestions. Check them before relying on them. You are responsible for your decisions and your filings.
-- **Trade ideas and market information are information only.** They are not a personal recommendation to buy or sell any security, and Qyzen AI does not know your whole financial situation or goals. Investing involves risk, including losing money, and past results do not predict future ones.
+- QYZEN AI IS SOFTWARE THAT ORGANISES YOUR FINANCIAL INFORMATION AND HELPS YOU WITH TASKS. IT IS **NOT** A BANK, BROKER, INVESTMENT ADVISER, ACCOUNTANT, TAX PREPARER OR LAW FIRM, AND IT DOES NOT GIVE FINANCIAL, TAX, LEGAL, ACCOUNTING OR INVESTMENT ADVICE.
+- **IT DOES NOT HOLD, MOVE OR CUSTODY YOUR MONEY.** IT CANNOT MAKE DEPOSITS, WITHDRAWALS, TRANSFERS, BANK PAYMENTS OR PAYROLL.
+- **THE AI CAN BE WRONG.** ANSWERS, FORECASTS, SUMMARIES, TRADE IDEAS AND TAX FIGURES ARE ESTIMATES OR SUGGESTIONS. CHECK THEM BEFORE RELYING ON THEM. YOU ARE RESPONSIBLE FOR YOUR DECISIONS AND YOUR FILINGS.
+- **TRADE IDEAS AND MARKET INFORMATION ARE INFORMATION ONLY.** THEY ARE NOT A PERSONAL RECOMMENDATION TO BUY OR SELL ANY SECURITY, AND QYZEN AI DOES NOT KNOW YOUR WHOLE FINANCIAL SITUATION OR GOALS. INVESTING INVOLVES RISK, INCLUDING LOSING MONEY, AND PAST RESULTS DO NOT PREDICT FUTURE ONES.
 
 ## 4. You stay in control
 
