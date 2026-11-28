@@ -1,6 +1,6 @@
 # Qyzen AI Privacy Policy
 
-**Version:** 2026-11-beta  **Last updated:** 2026-11-26
+**Version:** 2026-11-beta  **Last updated:** 2026-11-28
 **Operator:** Qyzen AI LLC, a Wyoming limited liability company ("Qyzen AI", "we", "us")
 **Contact:** privacy@qyzenai.com · 30 N Gould St Ste R, Sheridan, WY 82801
 
@@ -119,7 +119,7 @@ You can, in the app: **export your data** (a zip of JSON files, after password c
 | Sign-in sessions | Up to 30 days |
 | Short-lived caches (for example Xero reports) | Minutes to hours |
 | Server logs (requests, jobs and errors; they record the kind of action, not what you typed into it) | Available to us for about 7 days; not copied to other services |
-| Backups | Database backups, kept for 7 days [[CONFIRM after the Supabase upgrade to Pro (form item E6): the Backups page must show daily backups before this page goes live]]. Data you delete can remain in a backup until it ages out. Uploaded files (attachments, scans, receipts) are not part of those backups |
+| Backups | Encrypted database backups. We take a backup before major changes, and we are moving to a database plan with automatic daily backups, which will be kept for 7 days. Data you delete can remain in a backup until the backup is deleted or ages out. Uploaded files (attachments, scans, receipts) are not part of those backups |
 
 Our service providers keep data under their own terms. For example, Anthropic states that it does not retain prompts and responses by default for the models we use, deletes API data within 30 days where it does keep it, and may keep content longer only if its safety systems flag it or the law requires. Profile photos and report logos are stored in a public file store under a random path.
 
