@@ -1,23 +1,15 @@
-"""Convert the three Qyzen legal drafts (markdown) into branded, self-contained HTML pages.
-
-Two output sets under Downloads/qyzen-legal-html:
-  preview/   privacy.html, terms.html, beta-terms.html (relative links, open straight from disk)
-  publish/   privacy/index.html, terms/index.html, beta-terms/index.html (clean URLs, absolute links, assets in /assets)
-Placeholders ([[...]] and [...]) are highlighted, and a draft banner counts them.
-"""
+"""Markdown to HTML converter used by build_site.py: parsing, the page template and the CSS.
+Placeholders ([[...]] and [...]) are highlighted, and a draft banner counts them."""
 import html
 import re
 import shutil
 from pathlib import Path
 
-DL = Path(r"C:\Users\dorot\Downloads")
-BRAND = Path(r"C:\Users\dorot\OneDrive\Desktop\NoviaAI_3_1_2\mobile\assets\brand")
-OUT = DL / "qyzen-legal-html"
 
 DOCS = [
-    ("privacy", "qyzen-privacy-policy-draft.md", "Privacy Policy"),
-    ("terms", "qyzen-terms-of-use-draft.md", "Terms of Use"),
-    ("beta-terms", "qyzen-beta-terms-draft.md", "Beta Terms"),
+    ("privacy", "privacy.md", "Privacy Policy"),
+    ("terms", "terms.md", "Terms of Use"),
+    ("beta-terms", "beta-terms.md", "Beta Terms"),
 ]
 
 CSS = """
@@ -252,51 +244,3 @@ def page(mode: str, key: str, title: str, body: str, toc, doc_label: str) -> str
 </body>
 </html>
 """
-
-
-def copy_assets(dest: Path):
-    dest.mkdir(parents=True, exist_ok=True)
-    try:
-        from PIL import Image  # optional: shrink the wordmarks for the web
-        for name in ("qyzen-wordmark.png", "qyzen-wordmark-light.png"):
-            im = Image.open(BRAND / name)
-            w = 640
-            im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-            im.save(dest / name, optimize=True)
-        Image.open(r"C:\Users\dorot\OneDrive\Desktop\NoviaAI_3_1_2\mobile\assets\icons\favicon-48-dark.png").save(dest / "favicon.png")
-    except Exception:
-        for name in ("qyzen-wordmark.png", "qyzen-wordmark-light.png"):
-            shutil.copy(BRAND / name, dest / name)
-        fav = Path(r"C:\Users\dorot\OneDrive\Desktop\NoviaAI_3_1_2\mobile\assets\icons\favicon-48-dark.png")
-        if fav.exists():
-            shutil.copy(fav, dest / "favicon.png")
-
-
-def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "preview").mkdir(parents=True)
-    (OUT / "publish").mkdir(parents=True)
-    copy_assets(OUT / "preview" / "assets")
-    copy_assets(OUT / "publish" / "assets")
-    counts = {}
-    for key, fname, label in DOCS:
-        src = clean_source((DL / fname).read_text(encoding="utf-8"))
-        for mode in ("preview", "publish"):
-            title, body, toc = parse(src, make_href_fixer(mode))
-            doc = page(mode, key, title or label, body, toc, label)
-            if mode == "preview":
-                (OUT / "preview" / f"{key}.html").write_text(doc, encoding="utf-8")
-            else:
-                d = OUT / "publish" / key
-                d.mkdir(parents=True, exist_ok=True)
-                (d / "index.html").write_text(doc, encoding="utf-8")
-        counts[key] = body.count('class="ph"')
-    idx = "<!doctype html><meta charset=utf-8><title>Qyzen AI legal drafts</title><body style=\"font-family:system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem\"><h1>Qyzen AI legal drafts (preview)</h1><ul>" + "".join(
-        f'<li><a href="{k}.html">{l}</a></li>' for k, _, l in DOCS) + "</ul></body>"
-    (OUT / "preview" / "index.html").write_text(idx, encoding="utf-8")
-    print("placeholders per page:", counts)
-
-
-if __name__ == "__main__":
-    main()

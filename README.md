@@ -23,10 +23,9 @@ The public site at https://qyzenai.com: home, support, delete-account, and the t
 ## Legal pages: rules
 
 - The **"Last updated"** line at the top of each legal file must be the day it was last changed.
-- A **material change** to the Terms or Privacy Policy means testers must accept again in the app, and the version label (for example `2026-11-beta`) and the app's `TERMS_VERSION` setting have to change together. Ask before changing the label.
+- A **material change** to the Terms or Privacy Policy means testers must accept again in the app, and the version label (for example `2026-11-beta`) and the app's `TERMS_VERSION` setting have to change together.
 - The red **DRAFT** banner shows on a legal page while any highlighted placeholder remains. Do not publish a page that shows it.
-- These pages are not legal advice and have not been reviewed by a lawyer.
 
 ## Do not put in this repository
 
-Passwords, API keys, client secrets, ID documents, or anything personal. The site is public once published.
+This repository is public. Never add passwords, API keys, client secrets, ID documents, internal notes or anything personal. Everything here is also published on the website.
