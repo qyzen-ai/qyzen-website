@@ -89,8 +89,11 @@ def parse(text: str, fix):
         if m:
             flush_para()
             level, txt = len(m.group(1)), m.group(2).strip()
+            custom = re.search(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$", txt)   # "## Connect {#connect}" sets the anchor id
+            if custom:
+                txt = txt[:custom.start()].rstrip()
             rendered = inline(txt, fix)
-            hid = slug(rendered)
+            hid = custom.group(1) if custom else slug(rendered)
             if level == 1 and first_h1:
                 title = re.sub(r"<[^>]+>", "", rendered)
                 html_out.append(f"<h1>{rendered}</h1>")

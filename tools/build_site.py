@@ -10,6 +10,7 @@ The home page, assets/, _headers, _redirects and the icons are edited by hand in
 Add --strict to fail if any highlighted placeholder is left in a legal page.
 """
 import datetime
+import re
 import sys
 from pathlib import Path
 
@@ -35,6 +36,8 @@ PAGES = [
      "How to reach Qyzen AI: support, privacy requests, security reports and our mailing address.", True),
     ("delete-account", "pages/delete-account.md", "delete-account/index.html", "Delete your account",
      "How to delete your Qyzen AI account in the app, or by email if you cannot open the app.", True),
+    ("quickbooks", "pages/quickbooks.md", "quickbooks/index.html", "Connect QuickBooks",
+     "How to connect, reconnect and disconnect your QuickBooks Online company in Qyzen AI.", True),
     ("thanks", "pages/thanks.md", "thanks/index.html", "You're on the list",
      "Thanks for joining the Qyzen AI beta list.", False),
     ("404", "pages/404.md", "404.html", "Page not found",
@@ -104,6 +107,15 @@ def shell(title: str, description: str, path: str, main: str, index: bool = True
 """
 
 
+CARD_PAGES = {"quickbooks": "QuickBooks Online"}
+
+
+def wrap_sections(body: str) -> str:
+    """Wrap each '## heading' and what follows it, up to the next heading, in a card. The title and intro stay outside."""
+    parts = re.split(r"(?=<h2 )", body)
+    return parts[0] + "".join(f'<section class="qz-sec">{s}</section>\n' for s in parts[1:])
+
+
 def with_toc(body: str, toc) -> str:
     """Put a collapsible 'On this page' list before the first section heading."""
     if not toc:
@@ -135,12 +147,16 @@ def main():
     for key, src, out, title, desc, in_sitemap in PAGES:
         _, body, _ = L.parse(read_md(src), fix)
         centered = ' qz-center' if key in ("thanks", "404") else ""
+        if key in CARD_PAGES:   # integration pages: an eyebrow, numbered steps, and each section in its own card
+            centered = " qz-steps"
+            body = wrap_sections(body).replace("<p>QuickBooks and Intuit are trademarks", '<p class="qz-fine">QuickBooks and Intuit are trademarks')
+            body = f'<div class="qz-eyebrow">Integration &middot; {CARD_PAGES[key]}</div>\n' + body
         page = f'<article class="qz-prose{centered}">\n' + body + "\n</article>"
         path = "/404.html" if key == "404" else "/" + key + "/"
         write(out, shell(title, desc, path, page, index=in_sitemap))
 
     today = datetime.date.today().isoformat()
-    urls = ["/", "/contact/", "/privacy/", "/terms/", "/beta-terms/", "/delete-account/"]
+    urls = ["/", "/contact/", "/quickbooks/", "/privacy/", "/terms/", "/beta-terms/", "/delete-account/"]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("sitemap.xml", sm)
