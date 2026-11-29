@@ -1,7 +1,7 @@
 # Qyzen AI Beta Terms
 
 **Version label:** `2026-11-beta` (the app records this version string when a tester accepts; the app's `TERMS_VERSION` must be set to the same value)
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-28
 **Status:** DRAFT. Not legal advice and not yet reviewed by a lawyer. Text in **[BRACKETS]** is a placeholder or a decision still to be made.
 **Prepared:** from the 2026-10-14 closed beta agreement draft, updated 2026-11-21 for the formed company (Qyzen AI LLC) and the production checks made that day.
 
@@ -56,7 +56,7 @@
 - watch for things you ask it to watch for, and propose actions;
 - place a buy or sell order, or a crypto conversion, **only after you approve it** (see 2.4).
 
-2.3 **What it does not do.** Qyzen AI does not hold, move or take custody of your money. It cannot make bank transfers, wire money or pay bills from your bank account, and it does not give you a way to move funds between accounts. Subscription fees, if they ever apply, are charged separately.
+2.3 **WHAT IT DOES NOT DO.** QYZEN AI DOES NOT HOLD, MOVE OR TAKE CUSTODY OF YOUR MONEY. IT CANNOT MAKE BANK TRANSFERS, WIRE MONEY OR PAY BILLS FROM YOUR BANK ACCOUNT, AND IT DOES NOT GIVE YOU A WAY TO MOVE FUNDS BETWEEN ACCOUNTS. SUBSCRIPTION FEES, IF THEY EVER APPLY, ARE CHARGED SEPARATELY.
 
 2.4 **Approvals.**
 - Orders to buy or sell, and crypto conversions, are queued as a request and are placed only when you approve them in the app with your device's biometric check and your password.
