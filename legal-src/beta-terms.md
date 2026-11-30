@@ -1,7 +1,7 @@
 # Qyzen AI Beta Terms
 
 **Version label:** `2026-11-beta` (the app records this version string when a tester accepts; the app's `TERMS_VERSION` must be set to the same value)
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29
 **Status:** DRAFT. Not legal advice and not yet reviewed by a lawyer. Text in **[BRACKETS]** is a placeholder or a decision still to be made.
 **Prepared:** from the 2026-10-14 closed beta agreement draft, updated 2026-11-21 for the formed company (Qyzen AI LLC) and the production checks made that day.
 
@@ -72,7 +72,7 @@
 
 3.1 Qyzen AI is software. We are not your accountant, tax preparer, lawyer, bank, broker, dealer or investment adviser, and using the Service does not create any such relationship. Nothing it shows or says is financial, investment, tax, accounting or legal advice.
 
-3.2 Reports, forecasts, tax summaries, trade ideas, tips and categorizations are estimates produced from your data and by AI models. They can be wrong, incomplete or out of date, and an AI model can state something wrong with confidence. Trade ideas are information, not a personal recommendation to buy or sell any security, and investing involves risk, including losing money. **Check anything you will rely on, and check every request before you approve it.**
+3.2 Reports, forecasts, tax summaries, tips and categorizations are estimates produced from your data and by AI models. They can be wrong, incomplete or out of date, and an AI model can state something wrong with confidence. Qyzen AI does not recommend what to buy or sell, and investing involves risk, including losing money. **Check anything you will rely on, and check every request before you approve it.**
 
 3.3 We have built safeguards (approval steps, limits, and checks that stop the assistant claiming something was done when it was not), but they are safeguards, not guarantees.
 
